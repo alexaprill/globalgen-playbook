@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Гайд ассистента — Global Generation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    font-family: 'Mulish', sans-serif;
+    color: #182849;
+    line-height: 1.65;
+    background: white;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: #182849;
+    color: white;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 80px;
+    page-break-after: always;
+  }
+
+  .cover-logo img { height: 52px; margin-bottom: 48px; }
+  .cover-logo-text {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-logo-text .logo-g {
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    border: 3px solid white;
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    margin-bottom: 36px;
+  }
+
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .cover-line {
+    width: 48px;
+    height: 3px;
+    background: #52BEDA;
+    margin: 20px auto;
+    border-radius: 2px;
+  }
+
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+    margin-bottom: 0;
+  }
+
+  .cover-tag {
+    position: absolute;
+    bottom: 40px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ===== PAGE ===== */
+  .page {
+    padding: 0;
+    page-break-after: always;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ===== HEADER BAR ===== */
+  .page-header {
+    background: #182849;
+    padding: 14px 0;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .page-header .logo-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+  }
+  .logo-box {
+    width: 28px; height: 28px;
+    border: 2px solid white;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900;
+    color: white;
+  }
+  .logo-text-small {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page-content {
+    padding: 36px 48px 28px;
+    flex: 1;
+  }
+
+  /* ===== PAGE TITLE ===== */
+  .page-title {
+    margin-bottom: 6px;
+  }
+  .page-title h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #182849;
+    line-height: 1.2;
+  }
+  .page-title .sub {
+    font-size: 13px;
+    color: #8898AA;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+  .title-divider {
+    height: 2px;
+    background: linear-gradient(90deg, #52BEDA 0%, rgba(82,190,218,0.1) 100%);
+    margin: 14px 0 24px;
+    border-radius: 1px;
+  }
+
+  /* ===== SECTION ===== */
+  .section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8898AA;
+    margin: 22px 0 10px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* ===== STEP BLOCKS ===== */
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: #182849;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-body { flex: 1; }
+  .step-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #182849;
+    margin-bottom: 4px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: #4A5568;
+    line-height: 1.6;
+  }
+
+  /* ===== PATH BLOCKS ===== */
+  .path-block {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .path-a { background: rgba(82,190,218,0.07); border: 1px solid rgba(82,190,218,0.25); }
+  .path-b { background: rgba(112,216,193,0.08); border: 1px solid rgba(112,216,193,0.3); }
+  .path-c { background: rgba(24,40,73,0.04); border: 1px solid rgba(24,40,73,0.12); }
+
+  .path-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #52BEDA;
+    margin-bottom: 6px;
+  }
+  .path-b .path-label { color: #3ABAAD; }
+  .path-c .path-label { color: #8898AA; }
+
+  .path-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #182849;
+    margin-bottom: 10px;
+  }
+
+  /* ===== LISTS ===== */
+  ul.dot-list { list-style: none; padding: 0; }
+  ul.dot-list li {
+    position: relative;
+    padding: 3px 0 3px 18px;
+    font-size: 13px;
+    color: #333;
+  }
+  ul.dot-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 7px; height: 7px;
+    background: #52BEDA;
+    border-radius: 50%;
+  }
+
+  ol.num-list { list-style: none; padding: 0; counter-reset: nl; }
+  ol.num-list li {
+    position: relative;
+    padding: 3px 0 3px 24px;
+    font-size: 13px;
+    color: #333;
+    counter-increment: nl;
+  }
+  ol.num-list li::before {
+    content: counter(nl) ".";
+    position: absolute;
+    left: 0;
+    color: #52BEDA;
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  /* ===== CALLOUTS ===== */
+  .warn {
+    background: #FFF8E1;
+    border-left: 3px solid #FFC107;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 12.5px;
+    color: #7A6100;
+    border-radius: 0 6px 6px 0;
+  }
+  .warn strong { color: #5A4800; }
+
+  .tip {
+    background: rgba(82,190,218,0.07);
+    border-left: 3px solid #52BEDA;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 12.5px;
+    color: #0A6B83;
+    border-radius: 0 6px 6px 0;
+  }
+  .tip strong { color: #075F74; }
+
+  .dark-box {
+    background: #182849;
+    color: white;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 12px 0;
+  }
+  .dark-box h4 { font-size: 14px; color: #70D8C1; margin-bottom: 8px; font-weight: 800; }
+  .dark-box ul.dot-list li { color: rgba(255,255,255,0.85); font-size: 13px; }
+  .dark-box ul.dot-list li::before { background: #70D8C1; }
+
+  /* ===== SCRIPT QUOTE ===== */
+  .script {
+    background: rgba(82,190,218,0.06);
+    border: 1px solid rgba(82,190,218,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    font-size: 13px;
+    color: #182849;
+    font-style: italic;
+  }
+  .script-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #52BEDA;
+    margin-bottom: 5px;
+    font-style: normal;
+  }
+
+  /* ===== TABLE ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin: 8px 0;
+  }
+  thead th {
+    background: #182849;
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  tbody tr:nth-child(even) { background: rgba(82,190,218,0.05); }
+  tbody td {
+    padding: 9px 12px;
+    color: #333;
+    border-bottom: 1px solid #EEF0F4;
+    vertical-align: top;
+  }
+  tbody td strong { color: #182849; }
+
+  /* ===== RULES GRID ===== */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .rule-card {
+    background: rgba(24,40,73,0.03);
+    border: 1px solid rgba(24,40,73,0.1);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .rule-num {
+    background: #52BEDA;
+    color: white;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .rule-text { font-size: 12.5px; color: #333; }
+  .rule-text strong { color: #182849; display: block; margin-bottom: 2px; }
+
+  /* ===== SITUATION BLOCK ===== */
+  .situation {
+    border-left: 3px solid #52BEDA;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    background: rgba(82,190,218,0.04);
+    border-radius: 0 8px 8px 0;
+  }
+  .situation-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #182849;
+    margin-bottom: 4px;
+  }
+  .situation-body {
+    font-size: 12.5px;
+    color: #4A5568;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    border: none;
+    border-top: 1px solid #EEF0F4;
+    margin: 18px 0;
+  }
+
+  /* ===== TWO-COL ===== */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* ===== FOOTER ===== */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 48px;
+    border-top: 1px solid #EEF0F4;
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+  .page-footer span {
+    font-size: 10px;
+    color: #8898AA;
+    font-weight: 500;
+  }
+
+  /* ===== SLA BADGES ===== */
+  .sla-row {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .sla-badge {
+    flex: 1;
+    background: #182849;
+    color: white;
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .sla-badge .sla-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: #52BEDA;
+    display: block;
+  }
+  .sla-badge .sla-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+    display: block;
+  }
+  .sla-badge .sla-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 6px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- ОБЛОЖКА -->
+<!-- ═══════════════════════════════════════ -->
+<div class="cover" style="position:relative;">
+  <!-- LOGO: заменить src на правильный файл логотипа GG -->
+  <img id="cover-logo" src="gg-logo.png" alt="Global Generation"
+       style="height:60px; margin-bottom:52px; object-fit:contain;"
+       onerror="this.style.display='none'; document.getElementById('cover-logo-fallback').style.display='flex';">
+  <div id="cover-logo-fallback" style="display:flex; align-items:center; gap:14px; margin-bottom:52px;">
+    <div style="width:52px;height:52px;border:3px solid white;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:white;letter-spacing:-1px;">GG</div>
+    <div style="text-align:left;">
+      <div style="font-size:16px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:white;">Global</div>
+      <div style="font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.55);">Generation</div>
+    </div>
+  </div>
+
+  <h1>Гайд ассистента</h1>
+  <div class="cover-line"></div>
+  <div class="cover-sub">Как работать с клиентами: шаг за шагом</div>
+
+  <div class="cover-tag">Внутренний документ · Global Generation</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- СТР 2: РЕЖИМ РАБОТЫ + ШАГ 1-2 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="logo-inline">
+      <div class="logo-box">GG</div>
+      <div class="logo-text-small">Global Generation</div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="page-title">
+      <h1>Режим работы</h1>
+      <div class="sub">Расписание, SLA и правила доступности</div>
+    </div>
+    <div class="title-divider"></div>
+
+    <div class="two-col" style="margin-bottom:18px;">
+      <div>
+        <div class="section-label">Рабочие дни</div>
+        <ul class="dot-list">
+          <li>Понедельник, вторник, четверг</li>
+          <li>Пятница, воскресенье</li>
+          <li><strong>Выходные:</strong> среда и суббота</li>
+        </ul>
+
+        <div class="section-label" style="margin-top:16px;">Рабочие часы</div>
+        <div style="font-size:22px;font-weight:900;color:#182849;">10:00 — 18:00</div>
+        <div class="tip" style="margin-top:10px;">
+          <strong>В 10:00</strong> пишем в рабочий чат, что на связи.<br>
+          <strong>В 18:00</strong> сообщаем, что рабочий день окончен.
+        </div>
+
+        <div class="warn" style="margin-top:14px;">
+          <strong>Выходной в другой день</strong> — всегда согласовывать с Александрой заранее.
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Скорость ответа — главный KPI</div>
+        <div class="sla-row">
+          <div class="sla-badge">
+            <span class="sla-num">30</span>
+            <span class="sla-label">минут</span>
+            <span class="sla-desc">Новая заявка — обработать первично</span>
+          </div>
+          <div class="sla-badge">
+            <span class="sla-num">20</span>
+            <span class="sla-label">минут</span>
+            <span class="sla-desc">Ответ в активном диалоге</span>
+          </div>
+        </div>
+        <div class="warn">
+          <strong>Штрафы — автоматические.</strong> После просрочки в CRM приходит штраф без предупреждения. Следите за временем постоянно.
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Воронка — Шаг 1: Первое сообщение (новая заявка)</div>
+
+    <div class="two-col">
+      <div>
+        <ol class="num-list">
+          <li>Зайти в фильтр → нажать на заявку → нажать на номер телефона</li>
+          <li>Выбрать <strong>Telegram</strong> (с российским номером)</li>
+          <li>Открыть шаблон приветствия</li>
+          <li><strong>Почистить глюк</strong> — в шаблоне выходит «бесплатный/платный» оба варианта сразу. Удалить лишнее вручную перед отправкой</li>
+          <li>Отправить сообщение</li>
+          <li>Поменять этап в CRM → <strong>«Приветствие отправлено»</strong></li>
+          <li>Ждать ответа клиента</li>
+        </ol>
+      </div>
+      <div>
+        <div class="section-label">Шаг 2: Клиент ответил</div>
+        <div class="tip">
+          Клиент попадает в Лиды на этап <strong>«Взят в работу»</strong>.<br>
+          Этот этап всегда должен быть <strong>пустым</strong> — сразу вручную переводим дальше.
+        </div>
+        <div style="font-size:13px; margin-top:10px;">Вручную меняем этап → <strong>«Квалификация запрошена»</strong></div>
+        <ul class="dot-list" style="margin-top:8px;">
+          <li><strong>Платная встреча с ментором</strong> → идём по воронке, предлагаем консультацию</li>
+          <li><strong>Бесплатная консультация</strong> → переходим к шагу 3</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Global Generation — Гайд ассистента</span>
+    <span>1</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- СТР 3: ШАГ 3-4 (КВАЛИФИКАЦИЯ) -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="logo-inline">
+      <div class="logo-box">GG</div>
+      <div class="logo-text-small">Global Generation</div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="section-label">Шаг 3: Задаём квалификационные вопросы</div>
+
+    <div class="warn" style="margin-bottom:14px;">
+      <strong>Сначала прочитайте всё, что написал клиент в первом сообщении.</strong> Если он уже указал специальность, страну, уровень — эти вопросы не задавайте повторно.
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div style="font-size:13px; font-weight:700; color:#182849; margin-bottom:8px;">Нам нужно узнать (если ещё не написал):</div>
+        <ul class="dot-list">
+          <li>Уровень образования (бакалавриат / магистратура)</li>
+          <li>Страны, которые рассматривает</li>
+          <li>Год подачи документов</li>
+          <li>Подготовка (английский, экзамены, достижения)</li>
+          <li>Бюджет (сколько готов платить за услугу)</li>
+          <li>Активности (олимпиады, проекты, работа, волонтёрство)</li>
+          <li>Как учился / учится сейчас</li>
+          <li>Финансирование (свои деньги, грант, помощь родителей)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tip">
+          <strong>Если клиент написал много сразу</strong> — читаем внимательно и задаём только недостающее. Никогда не дублируем вопросы.
+        </div>
+        <div class="tip" style="margin-top:8px;">
+          <strong>Если написал мало или размыто</strong> — задаём все вопросы из шаблона, убрав только те, на которые уже ответил.
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Шаг 4: Оцениваем клиента и выбираем путь</div>
+    <div style="font-size:13px; color:#4A5568; margin-bottom:14px;">После ответов на вопросы смотрим на три параметра:</div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-bottom:18px;">
+      <div style="background:rgba(82,190,218,0.07); border-radius:8px; padding:14px 16px; border:1px solid rgba(82,190,218,0.2);">
+        <div style="font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#52BEDA; margin-bottom:6px;">Сегмент</div>
+        <div style="font-size:13px; font-weight:700; color:#182849;">A / B / C / D</div>
+        <div style="font-size:12px; color:#4A5568; margin-top:4px;">Виден в карточке CRM</div>
+      </div>
+      <div style="background:rgba(82,190,218,0.07); border-radius:8px; padding:14px 16px; border:1px solid rgba(82,190,218,0.2);">
+        <div style="font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#52BEDA; margin-bottom:6px;">Запрос</div>
+        <div style="font-size:13px; font-weight:700; color:#182849;">Сопровождение или единичный вопрос?</div>
+      </div>
+      <div style="background:rgba(82,190,218,0.07); border-radius:8px; padding:14px 16px; border:1px solid rgba(82,190,218,0.2);">
+        <div style="font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#52BEDA; margin-bottom:6px;">Готовность</div>
+        <div style="font-size:13px; font-weight:700; color:#182849;">Поступает сейчас или «в будущем»?</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Три пути — по типу клиента</div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px;">
+      <div class="path-block path-a">
+        <div class="path-label">Путь А</div>
+        <div class="path-title">Только стоимость или единичный вопрос</div>
+        <ul class="dot-list">
+          <li>НЕ отправлять на анализ</li>
+          <li>Спросить бюджет</li>
+          <li>Подобрать услугу по бюджету</li>
+        </ul>
+      </div>
+      <div class="path-block path-b">
+        <div class="path-label">Путь Б</div>
+        <div class="path-title">Целевой клиент (сегмент A / B / C)</div>
+        <ul class="dot-list">
+          <li>Меняем этап → «Квалифицирован»</li>
+          <li>Отправляем на анализ</li>
+          <li>A/B: 24 часа · C: 48 часов</li>
+        </ul>
+        <div style="margin-top:8px; font-size:11px; color:#3ABAAD; font-weight:700;">→ Подробнее на стр. 5</div>
+      </div>
+      <div class="path-block path-c">
+        <div class="path-label">Путь В</div>
+        <div class="path-title">Нецелевой (сегмент D / слабый профиль)</div>
+        <ul class="dot-list">
+          <li>НЕ отправлять на анализ</li>
+          <li>Ответить на вопрос</li>
+          <li>Гайд + видео, задача через 2 суток</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Global Generation — Гайд ассистента</span>
+    <span>2</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- СТР 4: ПУТЬ А — СТОИМОСТЬ / БЮДЖЕТ -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="logo-inline">
+      <div class="logo-box">GG</div>
+      <div class="logo-text-small">Global Generation</div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="page-title">
+      <div style="display:inline-block; background:rgba(82,190,218,0.12); border:1px solid rgba(82,190,218,0.3); border-radius:6px; padding:3px 10px; font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#52BEDA; margin-bottom:8px;">Путь А</div>
+      <h1>Клиент спрашивает только стоимость или один вопрос</h1>
+    </div>
+    <div class="title-divider"></div>
+
+    <div class="warn" style="margin-bottom:18px;"><strong>Не отправлять на анализ.</strong> Сначала выяснить бюджет — потом подобрать подходящую услугу.</div>
+
+    <div class="two-col">
+      <div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Спрашиваем бюджет</div>
+            <div class="script">
+              <div class="script-label">Скрипт</div>
+              «Хорошо, поняла вас! Подскажите, пожалуйста, в пределах какого бюджета рассматриваете услуги в месяц? И в какой валюте будет удобно ознакомиться?»
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Если не хочет называть сумму — ставим рамку</div>
+            <div class="script">
+              <div class="script-label">Скрипт</div>
+              «Скажите, вы готовы оплачивать до 30 000 рублей в месяц — или за полноценное сопровождение готовы рассмотреть более 30 000?»
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">По ответу выбираем услугу</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(82,190,218,0.07); border-radius:8px; padding:14px 16px; border:1px solid rgba(82,190,218,0.2); margin-bottom:10px;">
+          <div style="font-size:11px; font-weight:800; color:#52BEDA; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px;">До 30 000 ₽</div>
+          <ul class="dot-list">
+            <li><strong>Платная консультация</strong> с ментором (разово)</li>
+            <li><strong>Портал</strong> по самостоятельному поступлению</li>
+            <li>Если отказывается → скидка 30% → ~20 000 ₽</li>
+            <li>Совсем не готов → ответ + гайд + видео</li>
+          </ul>
+        </div>
+
+        <div style="background:#182849; border-radius:8px; padding:14px 16px; margin-bottom:10px;">
+          <div style="font-size:11px; font-weight:800; color:#70D8C1; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px;">Более 30 000 ₽</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.85);">Отправляем всю воронку сопровождения целиком — ничего не меняем и не пропускаем</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="dark-box">
+          <h4>Аргументы: консультация</h4>
+          <ul class="dot-list">
+            <li>Один раз — составим план, останется запись</li>
+            <li>Можно поступать самостоятельно после встречи</li>
+            <li>Не обязаны ничего покупать дальше</li>
+            <li>Полный ответ от специалиста — достаточно для самостоятельной работы</li>
+          </ul>
+        </div>
+
+        <div class="dark-box" style="margin-top:12px;">
+          <h4>Аргументы: портал</h4>
+          <ul class="dot-list">
+            <li>30+ приглашений в этом году</li>
+            <li>Сообщество 200+ поступающих, многие уже поступили</li>
+            <li>Связь с ментором включена</li>
+            <li>Вся информация как на менторстве, только без проверки работ</li>
+            <li>Можно докупать разовые консультации</li>
+            <li>Есть рассрочка и скидки</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Global Generation — Гайд ассистента</span>
+    <span>3</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- СТР 5: ПУТЬ Б + В + ПОСЛЕ АНАЛИЗА -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="logo-inline">
+      <div class="logo-box">GG</div>
+      <div class="logo-text-small">Global Generation</div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="two-col" style="margin-bottom:0;">
+      <div>
+        <div class="page-title">
+          <div style="display:inline-block; background:rgba(112,216,193,0.12); border:1px solid rgba(112,216,193,0.35); border-radius:6px; padding:3px 10px; font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#3ABAAD; margin-bottom:8px;">Путь Б</div>
+          <h1 style="font-size:20px;">Целевой клиент (сегмент A / B / C)</h1>
+        </div>
+        <div style="height:2px; background:linear-gradient(90deg,#70D8C1,rgba(112,216,193,0.1)); margin:10px 0 16px; border-radius:1px;"></div>
+
+        <div class="tip"><strong>Отправляем на анализ.</strong></div>
+
+        <ol class="num-list" style="margin-top:12px;">
+          <li>Меняем этап в CRM → <strong>«Квалифицирован»</strong></li>
+          <li>
+            Пишем клиенту:
+            <div class="script" style="margin-top:6px;">«Спасибо за ваши ответы! Скоро вернёмся с анализом вашего случая»</div>
+          </li>
+          <li>Отвечаем на <strong>ВСЕ</strong> вопросы клиента в этом же сообщении — ничего не пропускаем</li>
+          <li>
+            Ставим задачу в CRM: <strong>«Анализ [Имя]»</strong>
+            <ul class="dot-list" style="margin-top:6px;">
+              <li>Сегмент A / B → в течение <strong>24 часов</strong></li>
+              <li>Сегмент C → в течение <strong>48 часов</strong></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <div class="page-title">
+          <div style="display:inline-block; background:rgba(24,40,73,0.06); border:1px solid rgba(24,40,73,0.15); border-radius:6px; padding:3px 10px; font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8898AA; margin-bottom:8px;">Путь В</div>
+          <h1 style="font-size:20px;">Нецелевой (сегмент D / слабый профиль)</h1>
+        </div>
+        <div style="height:2px; background:linear-gradient(90deg,#C5CDD9,rgba(197,205,217,0.1)); margin:10px 0 16px; border-radius:1px;"></div>
+
+        <div class="warn"><strong>Не отправлять на анализ.</strong> Тратить время нецелесообразно.</div>
+
+        <ol class="num-list" style="margin-top:12px;">
+          <li>Ответить на вопрос клиента</li>
+          <li>
+            Спросить:
+            <div class="script" style="margin-top:6px;">«Кстати, смотрели ли вы наши видео про поступление?»</div>
+          </li>
+          <li>Если не смотрел → отправить гайд + видео</li>
+          <li>«Свяжемся с вами чуть позже»</li>
+          <li>Поставить задачу в CRM через <strong>2 суток</strong></li>
+          <li>Через 2 суток — уточнить вопросы, предложить консультацию</li>
+        </ol>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Шаг 5: После анализа ментора</div>
+
+    <div class="two-col">
+      <div>
+        <ol class="num-list">
+          <li>Ментор прислал анализ → <strong>отправить клиенту</strong></li>
+          <li><strong>Обязательно</strong> отправить follow-up шаблон после анализа — не забывать!</li>
+          <li>Поменять этап → <strong>«Лид-магнит отправлен»</strong></li>
+          <li>Прочитать ВСЕ вопросы клиента — ответить на каждый</li>
+          <li>Перейти к продаже консультации — не перескакивать этапы, идти по воронке</li>
+        </ol>
+      </div>
+      <div>
+        <div class="warn">
+          <strong>Частая ошибка:</strong> после отправки анализа сразу переходить к описанию услуг, игнорируя вопросы клиента. Так нельзя — сначала отвечаем на всё.
+        </div>
+        <div class="tip" style="margin-top:10px;">
+          Если клиент сразу спрашивает стоимость после анализа — выяснить бюджет, потом подобрать услугу (не скидывать весь прайс сразу).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Global Generation — Гайд ассистента</span>
+    <span>4</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- СТР 6: ЗАДАЧИ И ПИНГИ -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="logo-inline">
+      <div class="logo-box">GG</div>
+      <div class="logo-text-small">Global Generation</div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="page-title">
+      <h1>Работа с задачами и пингами</h1>
+      <div class="sub">Как не терять клиентов и правильно двигать их по воронке</div>
+    </div>
+    <div class="title-divider"></div>
+
+    <div class="tip" style="margin-bottom:18px;">
+      <strong>Главное правило:</strong> никогда не переносим задачу просто так без подписи. Всегда указывайте, что нужно сделать.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Ситуация</th>
+          <th>Что делаем</th>
+          <th>Когда</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Диалог идёт, клиент активен</td>
+          <td>Ставим задачу на <strong>завтра</strong></td>
+          <td>Сразу</td>
+        </tr>
+        <tr>
+          <td>Клиент не ответил сегодня</td>
+          <td>Задача на <strong>завтра</strong> → отправить шаблон <strong>«Пинг 1 день»</strong></td>
+          <td>На следующий день</td>
+        </tr>
+        <tr>
+          <td>Не ответил после пинга (1 день)</td>
+          <td>Задача через <strong>7 дней</strong> → шаблон <strong>«Пинг 7 дней»</strong></td>
+          <td>Через неделю</td>
+        </tr>
+        <tr>
+          <td>Не ответил после 7 дней</td>
+          <td>Этап → <strong>«Закрытый нереализованный»</strong><br>Причина: <strong>«Игнор»</strong> → закрыть задачу и клиента</td>
+          <td>После 7 дней тишины</td>
+        </tr>
+        <tr>
+          <td>Очень целевой / высокий сегмент, активно отвечал</td>
+          <td>Пинг через <strong>3 дня</strong> → молчит → через <strong>неделю</strong> → «Пинг 7 дней»</td>
+          <td>По ситуации</td>
+        </tr>
+        <tr>
+          <td>Клиент сегмента D не ответил после анализа</td>
+          <td>На следующий день написать про <strong>бюджетные услуги</strong> (консультация, портал)</td>
+          <td>Следующий день</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+
+    <div class="section-label">Этапы CRM — порядок движения</div>
+
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+        <div style="background:#182849; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Новая заявка</div>
+        <div style="color:#52BEDA; font-weight:300;">→</div>
+        <div style="background:#182849; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Приветствие отправлено</div>
+        <div style="color:#52BEDA; font-weight:300;">→</div>
+        <div style="background:#182849; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Квалификация запрошена</div>
+        <div style="color:#52BEDA; font-weight:300;">→</div>
+        <div style="background:#182849; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Квалифицирован</div>
+      </div>
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding-left:24px;">
+        <div style="color:#52BEDA; font-weight:300;">→</div>
+        <div style="background:#52BEDA; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Лид-магнит отправлен</div>
+        <div style="color:#52BEDA; font-weight:300;">→</div>
+        <div style="background:#182849; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Презентовали продукт</div>
+        <div style="color:#52BEDA; font-weight:300;">→</div>
+        <div style="background:#182849; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Обсудили презентацию</div>
+        <div style="color:#52BEDA; font-weight:300;">→</div>
+        <div style="background:#182849; color:white; border-radius:6px; padding:7px 12px; font-size:11.5px; font-weight:700;">Консультация назначена</div>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:12px;">
+      Этап <strong>«Взят в работу»</strong> должен всегда оставаться <strong>пустым</strong>. Как только клиент попал туда — сразу переводите вручную в «Квалификация запрошена».
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Реанимация и звёздочки</div>
+    <div class="two-col">
+      <div class="tip">
+        <strong>Реанимация:</strong> задачи ставим только в <strong>Лидах</strong>. В Фильтре задачи не ставим.
+      </div>
+      <div class="tip">
+        <strong>Своих клиентов</strong> всегда отмечайте <strong>звёздочкой ★</strong> в CRM — чтобы было понятно кто с кем работает. Если не уверены — переспросите Александру, она ответит быстро. Отмечайте её @ — это сигнал, что срочно.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Global Generation — Гайд ассистента</span>
+    <span>5</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- СТР 7: НЕСТАНДАРТ + ЗОЛОТЫЕ ПРАВИЛА -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="logo-inline">
+      <div class="logo-box">GG</div>
+      <div class="logo-text-small">Global Generation</div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="page-title">
+      <h1>Нестандартные ситуации</h1>
+    </div>
+    <div class="title-divider"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px;">
+      <div class="situation">
+        <div class="situation-title">«Добавьте ещё кого-то в чат»</div>
+        <div class="situation-body">Предлагаем платную встречу. С ним лично — обсуждаем в чате, потом созвон всей семьёй вместе. Вариант: предложить связаться с сыном/дочерью отдельно.</div>
+      </div>
+      <div class="situation">
+        <div class="situation-title">Клиент из другой страны</div>
+        <div class="situation-body">Цены называть в <strong>$</strong> или местной валюте. Казахстан → тенге или $. Никогда не в рублях для иностранных клиентов.</div>
+      </div>
+      <div class="situation">
+        <div class="situation-title">Клиент проигнорировал описание услуг</div>
+        <div class="situation-body">На следующий день написать про более бюджетные услуги — консультация или портал.</div>
+      </div>
+      <div class="situation">
+        <div class="situation-title">Клиент с низким сегментом спрашивает стоимость</div>
+        <div class="situation-body">Сначала выяснить бюджет. До 30 тыс. → консультация + портал. Если совсем не готов → гайд + видео + договориться связаться позже.</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Золотые правила</div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-num">1</div>
+        <div class="rule-text">
+          <strong>Отвечайте в течение 20 минут</strong>
+          Это главный KPI. После просрочки — автоматический штраф.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">2</div>
+        <div class="rule-text">
+          <strong>Читайте первое сообщение до конца</strong>
+          Перед отправкой шаблона — убедитесь, что не дублируете вопросы.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">3</div>
+        <div class="rule-text">
+          <strong>Отвечайте на ВСЕ вопросы</strong>
+          Ни один вопрос клиента нельзя проигнорировать, даже если идёте по скрипту.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">4</div>
+        <div class="rule-text">
+          <strong>Не перепрыгивайте воронку</strong>
+          Сначала вопросы → анализ → услуги. Никаких шорткатов.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">5</div>
+        <div class="rule-text">
+          <strong>Меняйте этапы в CRM</strong>
+          «Взят в работу» всегда пустой. Двигайте клиентов сразу и вручную.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">6</div>
+        <div class="rule-text">
+          <strong>Всегда ставьте задачу с подписью</strong>
+          Никогда не переносите задачу просто так — всегда пишем что нужно сделать.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">7</div>
+        <div class="rule-text">
+          <strong>Чистите глюк шаблона</strong>
+          «Бесплатный/платный» — удалять лишнее вручную перед каждой отправкой.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">8</div>
+        <div class="rule-text">
+          <strong>Выходной — всегда согласовывать</strong>
+          Любой нерабочий день согласовывать с Александрой заранее.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">9</div>
+        <div class="rule-text">
+          <strong>Начало и конец дня</strong>
+          В 10:00 пишем, что на связи. В 18:00 — сообщаем, что рабочий день окончен.
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">10</div>
+        <div class="rule-text">
+          <strong>Отмечайте своих клиентов звёздочкой ★</strong>
+          Чтобы было понятно кто с кем работает. Не уверены — переспросите Александру.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Global Generation — Гайд ассистента</span>
+    <span>6</span>
+  </div>
+</div>
+
+</body>
+</html>

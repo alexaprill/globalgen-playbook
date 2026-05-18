@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Брендбук — Global Generation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: 'Mulish', sans-serif;
+    color: #182849;
+    background: white;
+    line-height: 1.65;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  @page { size: A4; margin: 0; }
+
+  /* COVER */
+  .cover {
+    background: #182849;
+    color: white;
+    width: 100%; height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 60px 80px;
+    page-break-after: always; position: relative;
+  }
+  .cover h1 { font-size: 42px; font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+  .cover-line { width: 48px; height: 3px; background: #52BEDA; margin: 20px auto; border-radius: 2px; }
+  .cover-sub { font-size: 16px; color: rgba(255,255,255,0.6); }
+  .cover-tag { position: absolute; bottom: 40px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+  /* PAGE */
+  .page { page-break-after: always; min-height: 100vh; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+
+  .page-header { background: #182849; padding: 14px 0; text-align: center; flex-shrink: 0; }
+  .logo-inline { display: inline-flex; align-items: center; gap: 8px; color: white; }
+  .logo-box { width: 28px; height: 28px; border: 2px solid white; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: white; }
+  .logo-text-small { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+
+  .page-content { padding: 36px 48px 28px; flex: 1; }
+  .page-footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 48px; border-top: 1px solid #EEF0F4; margin-top: auto; flex-shrink: 0; }
+  .page-footer span { font-size: 10px; color: #8898AA; font-weight: 500; }
+
+  .page-title h1 { font-size: 28px; font-weight: 800; color: #182849; }
+  .page-title .sub { font-size: 13px; color: #8898AA; margin-top: 4px; }
+  .title-divider { height: 2px; background: linear-gradient(90deg, #52BEDA 0%, rgba(82,190,218,0.1) 100%); margin: 14px 0 24px; border-radius: 1px; }
+  .section-label { font-size: 10px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: #8898AA; margin: 22px 0 12px; }
+  .section-label:first-child { margin-top: 0; }
+  .divider { border: none; border-top: 1px solid #EEF0F4; margin: 22px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* COLOR SWATCHES */
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .swatch { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .swatch-color { height: 80px; }
+  .swatch-info { padding: 10px 12px; background: white; border: 1px solid #EEF0F4; border-top: none; border-radius: 0 0 10px 10px; }
+  .swatch-name { font-size: 12px; font-weight: 800; color: #182849; }
+  .swatch-hex { font-size: 11px; color: #8898AA; font-family: monospace; margin-top: 2px; }
+  .swatch-use { font-size: 10.5px; color: #4A5568; margin-top: 4px; }
+
+  /* TYPE SPECIMEN */
+  .type-row { padding: 14px 0; border-bottom: 1px solid #EEF0F4; display: flex; align-items: baseline; gap: 20px; }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta { width: 140px; flex-shrink: 0; }
+  .type-meta .t-label { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #52BEDA; }
+  .type-meta .t-spec { font-size: 10.5px; color: #8898AA; margin-top: 2px; font-family: monospace; }
+
+  /* COMPONENT DEMOS */
+  .demo-box { background: #F8FAFC; border: 1px solid #EEF0F4; border-radius: 10px; padding: 20px; margin-bottom: 14px; }
+  .demo-label { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #8898AA; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .demo-label::after { content: ''; flex: 1; height: 1px; background: #EEF0F4; }
+
+  /* Reuse components from guide */
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: #182849; color: white; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; flex-shrink: 0; }
+  .step-title { font-size: 15px; font-weight: 800; color: #182849; margin-bottom: 3px; }
+  .step-desc { font-size: 13px; color: #4A5568; }
+  ul.dot-list { list-style: none; padding: 0; }
+  ul.dot-list li { position: relative; padding: 3px 0 3px 18px; font-size: 13px; color: #333; }
+  ul.dot-list li::before { content: ''; position: absolute; left: 0; top: 11px; width: 7px; height: 7px; background: #52BEDA; border-radius: 50%; }
+  .warn { background: #FFF8E1; border-left: 3px solid #FFC107; padding: 10px 14px; font-size: 12.5px; color: #7A6100; border-radius: 0 6px 6px 0; margin: 6px 0; }
+  .tip { background: rgba(82,190,218,0.07); border-left: 3px solid #52BEDA; padding: 10px 14px; font-size: 12.5px; color: #0A6B83; border-radius: 0 6px 6px 0; margin: 6px 0; }
+  .dark-box { background: #182849; color: white; border-radius: 10px; padding: 16px 20px; }
+  .dark-box h4 { font-size: 13px; color: #70D8C1; margin-bottom: 8px; font-weight: 800; }
+  .dark-box ul.dot-list li { color: rgba(255,255,255,0.85); }
+  .dark-box ul.dot-list li::before { background: #70D8C1; }
+  .script { background: rgba(82,190,218,0.06); border: 1px solid rgba(82,190,218,0.2); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #182849; font-style: italic; margin: 6px 0; }
+  .script-label { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #52BEDA; margin-bottom: 4px; font-style: normal; }
+  .rule-card { background: rgba(24,40,73,0.03); border: 1px solid rgba(24,40,73,0.1); border-radius: 8px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .rule-num { background: #52BEDA; color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+  .path-block { border-radius: 10px; padding: 16px 18px; }
+  .path-a { background: rgba(82,190,218,0.07); border: 1px solid rgba(82,190,218,0.25); }
+  .path-label { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #52BEDA; margin-bottom: 5px; }
+  .path-title { font-size: 13px; font-weight: 800; color: #182849; margin-bottom: 8px; }
+  .situation { border-left: 3px solid #52BEDA; padding: 10px 14px; background: rgba(82,190,218,0.04); border-radius: 0 8px 8px 0; }
+  .situation-title { font-size: 13px; font-weight: 800; color: #182849; margin-bottom: 3px; }
+  .situation-body { font-size: 12.5px; color: #4A5568; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  thead th { background: #182849; color: white; padding: 9px 12px; text-align: left; font-weight: 700; font-size: 11px; }
+  tbody tr:nth-child(even) { background: rgba(82,190,218,0.05); }
+  tbody td { padding: 8px 12px; color: #333; border-bottom: 1px solid #EEF0F4; }
+
+  /* SPACING SCALE */
+  .space-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .space-bar { background: #52BEDA; border-radius: 3px; height: 14px; }
+  .space-label { font-size: 12px; font-family: monospace; color: #182849; font-weight: 700; min-width: 40px; }
+  .space-use { font-size: 12px; color: #8898AA; }
+
+  /* LOGO ZONE */
+  .logo-zone { border-radius: 10px; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; }
+  .logo-zone-dark { background: #182849; }
+  .logo-zone-light { background: #F8FAFC; border: 1px solid #EEF0F4; }
+  .logo-zone-note { font-size: 11px; color: #8898AA; margin-top: 10px; text-align: center; }
+
+  /* BADGE */
+  .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .badge-cyan { background: rgba(82,190,218,0.12); border: 1px solid rgba(82,190,218,0.3); color: #52BEDA; }
+  .badge-navy { background: rgba(24,40,73,0.08); border: 1px solid rgba(24,40,73,0.15); color: #182849; }
+  .badge-teal { background: rgba(112,216,193,0.12); border: 1px solid rgba(112,216,193,0.3); color: #3ABAAD; }
+</style>
+</head>
+<body>
+
+<!-- ОБЛОЖКА -->
+<div class="cover">
+  <img src="gg-logo.png" alt="Global Generation" style="height:56px; margin-bottom:52px;"
+       onerror="this.style.display='none'; document.getElementById('bb-logo-fb').style.display='flex';">
+  <div id="bb-logo-fb" style="display:none; align-items:center; gap:14px; margin-bottom:52px;">
+    <div style="width:52px;height:52px;border:3px solid white;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:white;">GG</div>
+    <div style="text-align:left;">
+      <div style="font-size:16px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:white;">Global</div>
+      <div style="font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.5);">Generation</div>
+    </div>
+  </div>
+  <h1>Брендбук</h1>
+  <div class="cover-line"></div>
+  <div class="cover-sub">Цвета, типографика, компоненты и шаблоны</div>
+  <div class="cover-tag">Global Generation · Design System v1.0 · 2026</div>
+</div>
+
+
+<!-- СТР 1: ЦВЕТА -->
+<div class="page">
+  <div class="page-header"><div class="logo-inline"><div class="logo-box">GG</div><div class="logo-text-small">Global Generation</div></div></div>
+  <div class="page-content">
+    <div class="page-title"><h1>Цвета</h1><div class="sub">Основная палитра бренда</div></div>
+    <div class="title-divider"></div>
+
+    <div class="section-label">Основные</div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#182849;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Navy</div>
+          <div class="swatch-hex">#182849</div>
+          <div class="swatch-use">Фон шапки, нумерованные блоки, текст заголовков, футер</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#52BEDA;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Cyan</div>
+          <div class="swatch-hex">#52BEDA</div>
+          <div class="swatch-use">Акцент: буллиты, разделители, иконки, номера правил</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#70D8C1;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Teal</div>
+          <div class="swatch-hex">#70D8C1</div>
+          <div class="swatch-use">Заголовки в тёмных блоках, вторичный акцент</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFFFFF; border:1px solid #EEF0F4;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">White</div>
+          <div class="swatch-hex">#FFFFFF</div>
+          <div class="swatch-use">Фон страниц, текст на тёмном</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Вспомогательные</div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#EEF0F4;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Border</div>
+          <div class="swatch-hex">#EEF0F4</div>
+          <div class="swatch-use">Разделители строк, границы блоков</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8898AA;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gray</div>
+          <div class="swatch-hex">#8898AA</div>
+          <div class="swatch-use">Подписи, метки разделов, footer-текст</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFF8E1;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Warning BG</div>
+          <div class="swatch-hex">#FFF8E1</div>
+          <div class="swatch-use">Фон блоков-предупреждений</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFC107;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Warning</div>
+          <div class="swatch-hex">#FFC107</div>
+          <div class="swatch-use">Левая граница блока-предупреждения</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Прозрачные оверлеи (используются как фоны блоков)</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+      <div style="background:rgba(82,190,218,0.07); border:1px solid rgba(82,190,218,0.2); border-radius:8px; padding:12px 14px; font-size:12px;">
+        <div style="font-weight:800; color:#52BEDA; margin-bottom:4px;">Cyan 7%</div>
+        <code style="font-size:10.5px; color:#8898AA;">rgba(82,190,218,0.07)</code>
+        <div style="font-size:11px; color:#4A5568; margin-top:4px;">Квалификационные карточки, тип-блоки</div>
+      </div>
+      <div style="background:rgba(82,190,218,0.07); border-left:3px solid #52BEDA; border-radius:0 8px 8px 0; padding:12px 14px; font-size:12px;">
+        <div style="font-weight:800; color:#0A6B83; margin-bottom:4px;">Tip / Совет</div>
+        <code style="font-size:10.5px; color:#8898AA;">border-left: 3px solid #52BEDA</code>
+        <div style="font-size:11px; color:#0A6B83; margin-top:4px;">Подсказки, важные замечания</div>
+      </div>
+      <div style="background:rgba(24,40,73,0.03); border:1px solid rgba(24,40,73,0.1); border-radius:8px; padding:12px 14px; font-size:12px;">
+        <div style="font-weight:800; color:#182849; margin-bottom:4px;">Navy 3%</div>
+        <code style="font-size:10.5px; color:#8898AA;">rgba(24,40,73,0.03)</code>
+        <div style="font-size:11px; color:#4A5568; margin-top:4px;">Карточки правил, нейтральные блоки</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span>Global Generation — Брендбук</span><span>1</span></div>
+</div>
+
+
+<!-- СТР 2: ТИПОГРАФИКА -->
+<div class="page">
+  <div class="page-header"><div class="logo-inline"><div class="logo-box">GG</div><div class="logo-text-small">Global Generation</div></div></div>
+  <div class="page-content">
+    <div class="page-title"><h1>Типографика</h1><div class="sub">Шрифт: Mulish — Google Fonts</div></div>
+    <div class="title-divider"></div>
+
+    <div class="tip" style="margin-bottom:20px;">
+      Импорт: <code>@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800;900&display=swap');</code>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Обложка H1</div><div class="t-spec">42px · 900 · #FFFFFF</div></div>
+      <div style="font-size:36px; font-weight:900; color:#182849; line-height:1;">Гайд ассистента</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Page H1</div><div class="t-spec">28px · 800 · #182849</div></div>
+      <div style="font-size:28px; font-weight:800; color:#182849;">Режим работы</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Section H1</div><div class="t-spec">20px · 800 · #182849</div></div>
+      <div style="font-size:20px; font-weight:800; color:#182849;">Путь Б — Целевой клиент</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Step title</div><div class="t-spec">15px · 800 · #182849</div></div>
+      <div style="font-size:15px; font-weight:800; color:#182849;">Шаг 1. Первое сообщение</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Body</div><div class="t-spec">13px · 400 · #333</div></div>
+      <div style="font-size:13px; color:#333;">Читайте всё что написал клиент перед отправкой шаблона</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Section label</div><div class="t-spec">10px · 800 · #8898AA<br>letter-spacing: 2.5px<br>UPPERCASE</div></div>
+      <div style="font-size:10px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; color:#8898AA;">Раздел — Метка</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Subtitle / Sub</div><div class="t-spec">13px · 400 · #8898AA</div></div>
+      <div style="font-size:13px; color:#8898AA;">Расписание, SLA и правила доступности</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Footer / Tag</div><div class="t-spec">10px · 500 · #8898AA</div></div>
+      <div style="font-size:10px; color:#8898AA; font-weight:500;">Global Generation — Внутренний документ</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="t-label">Code / Hex</div><div class="t-spec">monospace · 10.5px</div></div>
+      <div style="font-size:10.5px; font-family:monospace; color:#8898AA;">#182849 · rgba(82,190,218,0.07)</div>
+    </div>
+  </div>
+  <div class="page-footer"><span>Global Generation — Брендбук</span><span>2</span></div>
+</div>
+
+
+<!-- СТР 3: КОМПОНЕНТЫ I -->
+<div class="page">
+  <div class="page-header"><div class="logo-inline"><div class="logo-box">GG</div><div class="logo-text-small">Global Generation</div></div></div>
+  <div class="page-content">
+    <div class="page-title"><h1>Компоненты — часть I</h1><div class="sub">Базовые элементы и блоки контента</div></div>
+    <div class="title-divider"></div>
+
+    <div class="two-col">
+      <div>
+        <div class="demo-box">
+          <div class="demo-label">Блок шага (Step)</div>
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Заголовок шага</div>
+              <div class="step-desc">Описание действия или пояснение к шагу</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Следующий шаг</div>
+              <div class="step-desc">Продолжение инструкции</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Буллит-лист (dot-list)</div>
+          <ul class="dot-list">
+            <li>Первый пункт списка</li>
+            <li>Второй пункт с <strong>акцентом</strong></li>
+            <li>Третий пункт</li>
+          </ul>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Карточка правила (Rule card)</div>
+          <div class="rule-card">
+            <div class="rule-num">1</div>
+            <div style="font-size:12.5px; color:#333;">
+              <strong style="color:#182849; display:block; margin-bottom:2px;">Заголовок правила</strong>
+              Пояснение к правилу в одну-две строки.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="demo-box">
+          <div class="demo-label">Предупреждение (Warn)</div>
+          <div class="warn"><strong>Заголовок:</strong> текст предупреждения. Используется для важных ограничений.</div>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Подсказка (Tip)</div>
+          <div class="tip"><strong>Совет:</strong> полезное замечание или рекомендация для читателя.</div>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Тёмный блок (Dark box)</div>
+          <div class="dark-box">
+            <h4>Заголовок блока</h4>
+            <ul class="dot-list">
+              <li>Пункт на тёмном фоне</li>
+              <li>Второй пункт</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Скрипт-цитата (Script)</div>
+          <div class="script">
+            <div class="script-label">Скрипт</div>
+            «Пример готовой фразы для отправки клиенту»
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span>Global Generation — Брендбук</span><span>3</span></div>
+</div>
+
+
+<!-- СТР 4: КОМПОНЕНТЫ II -->
+<div class="page">
+  <div class="page-header"><div class="logo-inline"><div class="logo-box">GG</div><div class="logo-text-small">Global Generation</div></div></div>
+  <div class="page-content">
+    <div class="page-title"><h1>Компоненты — часть II</h1><div class="sub">Таблицы, пути, бейджи и ситуации</div></div>
+    <div class="title-divider"></div>
+
+    <div class="two-col" style="margin-bottom:16px;">
+      <div>
+        <div class="demo-box">
+          <div class="demo-label">Путь (Path block)</div>
+          <div class="path-block path-a">
+            <div class="path-label">Путь А</div>
+            <div class="path-title">Название пути</div>
+            <ul class="dot-list">
+              <li>Действие первое</li>
+              <li>Действие второе</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Ситуация (Situation)</div>
+          <div class="situation">
+            <div class="situation-title">Название ситуации</div>
+            <div class="situation-body">Описание что делать в этой нестандартной ситуации.</div>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Бейджи (Badges)</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="badge badge-cyan">Путь А</span>
+            <span class="badge badge-navy">Путь В</span>
+            <span class="badge badge-teal">Путь Б</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="demo-box">
+          <div class="demo-label">Таблица (Table)</div>
+          <table>
+            <thead><tr><th>Ситуация</th><th>Действие</th></tr></thead>
+            <tbody>
+              <tr><td>Первый случай</td><td><strong>Задача на завтра</strong></td></tr>
+              <tr><td>Второй случай</td><td>Пинг через 7 дней</td></tr>
+              <tr><td>Третий случай</td><td>Закрыть клиента</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">SLA-бейджи</div>
+          <div style="display:flex; gap:10px;">
+            <div style="flex:1; background:#182849; color:white; border-radius:10px; padding:14px; text-align:center;">
+              <span style="font-size:24px; font-weight:900; color:#52BEDA; display:block;">30</span>
+              <span style="font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.5); display:block;">минут</span>
+              <span style="font-size:11px; color:rgba(255,255,255,0.8); display:block; margin-top:4px;">Описание SLA</span>
+            </div>
+            <div style="flex:1; background:#182849; color:white; border-radius:10px; padding:14px; text-align:center;">
+              <span style="font-size:24px; font-weight:900; color:#52BEDA; display:block;">20</span>
+              <span style="font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.5); display:block;">минут</span>
+              <span style="font-size:11px; color:rgba(255,255,255,0.8); display:block; margin-top:4px;">Второй SLA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Цепочка этапов CRM</div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px;">
+      <div style="background:#182849; color:white; border-radius:6px; padding:6px 12px; font-size:11.5px; font-weight:700;">Этап 1</div>
+      <div style="color:#52BEDA; font-weight:300; font-size:16px;">→</div>
+      <div style="background:#182849; color:white; border-radius:6px; padding:6px 12px; font-size:11.5px; font-weight:700;">Этап 2</div>
+      <div style="color:#52BEDA; font-weight:300; font-size:16px;">→</div>
+      <div style="background:#52BEDA; color:white; border-radius:6px; padding:6px 12px; font-size:11.5px; font-weight:700;">Ключевой этап</div>
+      <div style="color:#52BEDA; font-weight:300; font-size:16px;">→</div>
+      <div style="background:#182849; color:white; border-radius:6px; padding:6px 12px; font-size:11.5px; font-weight:700;">Этап N</div>
+    </div>
+    <div style="font-size:11px; color:#8898AA; margin-top:8px;">Ключевой этап выделяется цветом <code>#52BEDA</code></div>
+  </div>
+  <div class="page-footer"><span>Global Generation — Брендбук</span><span>4</span></div>
+</div>
+
+
+<!-- СТР 5: СТРУКТУРА СТРАНИЦЫ + ЛОГОТИП -->
+<div class="page">
+  <div class="page-header"><div class="logo-inline"><div class="logo-box">GG</div><div class="logo-text-small">Global Generation</div></div></div>
+  <div class="page-content">
+    <div class="page-title"><h1>Структура страницы и логотип</h1></div>
+    <div class="title-divider"></div>
+
+    <div class="two-col" style="margin-bottom:20px;">
+      <div>
+        <div class="section-label">Анатомия страницы</div>
+        <div style="border:1.5px solid #EEF0F4; border-radius:10px; overflow:hidden; font-size:11px;">
+          <div style="background:#182849; color:white; padding:8px 14px; text-align:center; font-size:10px; font-weight:700; letter-spacing:1px;">ШАПКА — #182849 · логотип по центру · padding: 14px</div>
+          <div style="padding:14px; color:#8898AA; border-bottom:1px solid #EEF0F4;">
+            <div style="font-weight:700; color:#182849; font-size:12px;">Заголовок страницы (H1)</div>
+            <div style="font-size:10.5px;">Подзаголовок · 13px · #8898AA</div>
+            <div style="height:2px; background:linear-gradient(90deg,#52BEDA,rgba(82,190,218,0.1)); margin:8px 0; border-radius:1px;"></div>
+          </div>
+          <div style="padding:14px 14px 8px; min-height:80px; color:#8898AA; font-size:11px;">
+            Контент страницы<br>padding: 36px 48px 28px
+          </div>
+          <div style="padding:8px 14px; border-top:1px solid #EEF0F4; display:flex; justify-content:space-between; font-size:10px; color:#8898AA;">
+            <span>Global Generation — Название документа</span>
+            <span>N</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Обложка</div>
+        <div style="border:1.5px solid #EEF0F4; border-radius:10px; overflow:hidden; font-size:11px;">
+          <div style="background:#182849; padding:30px 20px; text-align:center; color:white; min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:2px;">[ЛОГОТИП]</div>
+            <div style="font-size:18px; font-weight:900;">Название документа</div>
+            <div style="width:32px; height:2px; background:#52BEDA; border-radius:1px;"></div>
+            <div style="font-size:11px; color:rgba(255,255,255,0.6);">Подзаголовок</div>
+            <div style="font-size:9px; color:rgba(255,255,255,0.3); letter-spacing:3px; text-transform:uppercase; margin-top:20px;">Внутренний документ · Global Generation</div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:16px;">Логотип</div>
+        <div class="two-col" style="gap:10px;">
+          <div class="logo-zone logo-zone-dark">
+            <div style="font-size:11px; color:rgba(255,255,255,0.5);">На тёмном фоне</div>
+            <div style="font-size:9px; color:rgba(255,255,255,0.3); margin-top:4px;">Белая версия</div>
+          </div>
+          <div class="logo-zone logo-zone-light">
+            <div style="font-size:11px; color:#8898AA;">На светлом фоне</div>
+            <div style="font-size:9px; color:#8898AA; margin-top:4px;">Тёмная версия</div>
+          </div>
+        </div>
+        <div style="font-size:11px; color:#8898AA; margin-top:8px;">Файл логотипа: <code>gg-logo.png</code> / <code>gg-logo-white.png</code></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Отступы и сетка</div>
+    <div class="space-row"><div class="space-bar" style="width:48px;"></div><div class="space-label">48px</div><div class="space-use">Горизонтальный padding страницы</div></div>
+    <div class="space-row"><div class="space-bar" style="width:36px;"></div><div class="space-label">36px</div><div class="space-use">Вертикальный padding сверху</div></div>
+    <div class="space-row"><div class="space-bar" style="width:22px;"></div><div class="space-label">22px</div><div class="space-use">Отступ между секциями (divider)</div></div>
+    <div class="space-row"><div class="space-bar" style="width:14px;"></div><div class="space-label">14px</div><div class="space-use">Padding внутри компонентов</div></div>
+    <div class="space-row"><div class="space-bar" style="width:8px;"></div><div class="space-label">8px</div><div class="space-use">Gap между элементами в строке</div></div>
+  </div>
+  <div class="page-footer"><span>Global Generation — Брендбук</span><span>5</span></div>
+</div>
+
+</body>
+</html>
